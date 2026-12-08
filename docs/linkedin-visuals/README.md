@@ -17,3 +17,20 @@ project write-up, or a LinkedIn post.
 
 Recommended for a post: lead with `analyst-tampered-overview.png`, follow with
 `statementguard-architecture.png`.
+
+## Live-prototype screenshots (Green Link Digital Bank branding)
+
+Captured from the real FastAPI analyst console (`fraud_detect/webapp.py`), so they
+carry the actual GLDB logo and brand theme — unlike the generic demo snapshots above.
+Rendered from live cases seeded by `demo.py` (tampered CASE-2BF06D6D92, risk 100/100).
+
+| File | What it shows |
+|------|---------------|
+| `gldb-analyst-overview-tampered.png` | **Best branded image.** Full analyst console on the tampered case: GLDB logo, risk 100/100, every stage's evidence, screening checklist, human decision + audit log. |
+| `gldb-analyst-dashboard.png` | The screening queue (branded). |
+| `gldb-analyst-transactions.png` | Flagged transaction rows with evidence (branded). |
+| `gldb-analyst-stages.png` | Per-stage findings with confidence bands (branded). |
+| `gldb-analyst-overview-clean.png` | A clean auto-cleared case (branded). |
+
+Note: the console header still reads "4-agent pipeline" (a template label); the
+system actually runs more stages (cross-case memory, ML/GNN, security layer).
