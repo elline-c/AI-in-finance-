@@ -1,0 +1,38 @@
+flowchart TD
+    PDF[/"PDF bank statement"/] --> N1
+
+    N1["<b>Node 1 — Ingestion</b><br/>extract text, metadata,<br/>fonts, header, transactions<br/>+ data-quality findings"]
+
+    N1 --> SEC["<b>Security Layer</b><br/>scan extracted text for<br/>embedded instructions<br/>(prompt-injection) — never obeyed"]
+
+    N1 --> N2["<b>Node 2 — Visual Forensics</b><br/>font mismatch, mixed date/<br/>currency, editor metadata,<br/>impossible creation date"]
+    N1 --> N3["<b>Node 3 — Financial Logic</b><br/>balance reconciliation, gaps,<br/>unusual deposits, pass-through,<br/>structuring, UEN/ACRA cross-check"]
+
+    N1 --> N6A["<b>Node 6a — ML Transaction</b><br/>GNN graph-risk lookup<br/>(GBM scoring off by default)"]
+    N1 --> N6B["<b>Node 6b — ML Statement</b><br/>document-forgery likelihood"]
+
+    N2 --> N5
+    N3 --> N5
+    STORE[("Case store<br/>prior verified cases")] -.optional: store supplied.-> N5["<b>Node 5 — Cross-Case Memory</b><br/>match suspicious rows against<br/>prior human-decided cases"]
+
+    SEC --> N4
+    N2 --> N4
+    N3 --> N4
+    N6A --> N4
+    N6B --> N4
+    N5 --> N4
+
+    N4["<b>Node 4 — Risk Synthesis</b><br/>combine all findings into<br/>risk score + confidence +<br/>routing decision"]
+
+    N4 --> DECISION{"Clean & low risk<br/>& confident?"}
+    DECISION -->|yes| AUTO["AUTO_CLEAR<br/>approval recommendation"]
+    DECISION -->|"no — any material finding,<br/>low confidence, or high risk"| HUMAN["HUMAN_REVIEW<br/>credit analyst decides<br/>(machine never rejects)"]
+
+    HUMAN -.decision recorded.-> STORE
+
+    classDef ml fill:#e8f0fe,stroke:#4285f4,color:#111;
+    classDef core fill:#f1f3f4,stroke:#5f6368,color:#111;
+    classDef outcome fill:#e6f4ea,stroke:#34a853,color:#111;
+    class N6A,N6B ml;
+    class N1,N2,N3,N4,N5,SEC core;
+    class AUTO,HUMAN outcome;
